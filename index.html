@@ -1,0 +1,280 @@
+# Alpha Analyst — Landing HTML estilo Cuphead
+
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Alpha Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:#f3dfb6;
+font-family:'Poppins',sans-serif;
+overflow-x:hidden;
+color:#1b1b1b;
+background-image: radial-gradient(rgba(0,0,0,0.08) 1px, transparent 1px);
+background-size: 6px 6px;
+}
+
+.hero{
+min-height:100vh;
+padding:40px 20px;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+position:relative;
+}
+
+.paper{
+max-width:1200px;
+width:100%;
+background:#f7e7c4;
+border:8px solid #111;
+border-radius:30px;
+padding:40px;
+box-shadow:12px 12px 0px #111;
+position:relative;
+overflow:hidden;
+}
+
+.title{
+font-family:'Bangers',cursive;
+font-size:clamp(3rem,8vw,7rem);
+text-align:center;
+letter-spacing:5px;
+margin-bottom:10px;
+color:#111;
+text-shadow:4px 4px #c44f36;
+animation:bounce 2s infinite;
+}
+
+.subtitle{
+text-align:center;
+font-size:1.2rem;
+margin-bottom:40px;
+font-weight:600;
+}
+
+.content{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+align-items:center;
+}
+
+.avatar-area{
+display:flex;
+justify-content:center;
+align-items:center;
+position:relative;
+}
+
+.avatar{
+width:100%;
+max-width:420px;
+filter:drop-shadow(8px 8px 0px #111);
+animation:float 4s ease-in-out infinite;
+}
+
+.links-grid{
+display:grid;
+grid-template-columns:1fr;
+gap:18px;
+}
+
+.link-card{
+background:#fff4da;
+border:5px solid #111;
+border-radius:20px;
+padding:18px;
+text-decoration:none;
+color:#111;
+transition:0.25s ease;
+position:relative;
+overflow:hidden;
+}
+
+.link-card:hover{
+transform:translateY(-8px) rotate(-1deg) scale(1.02);
+background:#ffd36b;
+}
+
+.link-card h2{
+font-family:'Bangers',cursive;
+font-size:2rem;
+letter-spacing:2px;
+margin-bottom:8px;
+}
+
+.link-card p{
+font-size:0.95rem;
+font-weight:600;
+line-height:1.5;
+}
+
+.badge{
+position:absolute;
+top:12px;
+right:12px;
+background:#111;
+color:#fff;
+padding:6px 12px;
+border-radius:999px;
+font-size:0.8rem;
+font-weight:700;
+}
+
+.footer-message{
+margin-top:40px;
+text-align:center;
+font-size:1.2rem;
+font-weight:700;
+}
+
+.cloud{
+position:absolute;
+background:white;
+border:4px solid #111;
+border-radius:999px;
+opacity:0.7;
+}
+
+.cloud1{
+width:180px;
+height:70px;
+top:40px;
+left:-50px;
+animation:moveCloud 12s linear infinite;
+}
+
+.cloud2{
+width:130px;
+height:50px;
+bottom:80px;
+right:-30px;
+animation:moveCloud 15s linear infinite;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-10px)}
+}
+
+@keyframes float{
+0%,100%{transform:translateY(0px)}
+50%{transform:translateY(-15px)}
+}
+
+@keyframes moveCloud{
+0%{transform:translateX(0)}
+50%{transform:translateX(40px)}
+100%{transform:translateX(0)}
+}
+
+@media(max-width:900px){
+.content{
+grid-template-columns:1fr;
+}
+
+.paper{
+padding:24px;
+}
+
+.link-card h2{
+font-size:1.5rem;
+}
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+
+<div class="cloud cloud1"></div>
+<div class="cloud cloud2"></div>
+
+<div class="paper">
+
+<h1 class="title">ALPHA ANALYST</h1>
+<p class="subtitle">Inteligencia • Sistemas • Finanzas • Automatización</p>
+
+<div class="content">
+
+<div class="avatar-area">
+<img src="hero-owl.png" alt="Alpha Analyst Avatar" class="avatar">
+</div>
+
+<div class="links-grid">
+
+<a class="link-card" href="https://payhip.com/AlphaAnalyst" target="_blank">
+<span class="badge">STORE</span>
+<h2>Tienda Alpha Analyst</h2>
+<p>Accede a herramientas, recursos y productos digitales para potenciar tu análisis financiero y estratégico.</p>
+</a>
+
+<a class="link-card" href="https://messias3693.github.io/Alpha-Analyst-sistemas/" target="_blank">
+<span class="badge">SYSTEMS</span>
+<h2>Sistemas</h2>
+<p>Explora automatizaciones, dashboards y sistemas inteligentes desarrollados por Alpha Analyst.</p>
+</a>
+
+<a class="link-card" href="https://messias3693.github.io/portfolio-intelligence/" target="_blank">
+<span class="badge">PORTFOLIO</span>
+<h2>Portfolio Intelligence</h2>
+<p>Descubre proyectos tecnológicos, financieros y soluciones digitales orientadas a resultados.</p>
+</a>
+
+<a class="link-card" href="https://messias3693.github.io/Test-de-salud-financiera/" target="_blank">
+<span class="badge">TEST</span>
+<h2>Salud Financiera</h2>
+<p>Evalúa tu situación financiera con herramientas visuales e interactivas.</p>
+</a>
+
+<a class="link-card" href="https://messias3693.github.io/Calculadora-de-arquetipos/" target="_blank">
+<span class="badge">AI</span>
+<h2>Calculadora de Arquetipos</h2>
+<p>Analiza patrones psicológicos y estratégicos para entender mejor tu perfil.</p>
+</a>
+
+<a class="link-card" href="https://www.tiktok.com/@alphaanalyst3?_r=1&_t=ZS-96FnJNET42k" target="_blank">
+<span class="badge">SOCIAL</span>
+<h2>TikTok Alpha Analyst</h2>
+<p>Contenido de estrategia, IA, negocios, automatización y pensamiento analítico.</p>
+</a>
+
+</div>
+</div>
+
+<div class="footer-message">
+"Analiza hoy. Construye tu ventaja mañana."
+</div>
+
+</div>
+</section>
+
+</body>
+</html>
+```
+
+## Cómo usarlo
+
+1. Guarda este archivo como `index.html`
+2. Coloca tu avatar con el nombre:
+
+```bash
+hero-owl.png
+```
+
+3. Súbelo a tu repositorio de GitHub.
+4. Activa GitHub Pages.
+5. Tu página quedará pública automáticamente.
