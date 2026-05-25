@@ -1,264 +1,947 @@
-
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Alpha Analyst</title>
-<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ALPHA ANALYST</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
 
 <style>
+
 *{
 margin:0;
 padding:0;
 box-sizing:border-box;
 }
 
-body{
-background:#f3dfb6;
-font-family:'Poppins',sans-serif;
-overflow-x:hidden;
-color:#1b1b1b;
-background-image: radial-gradient(rgba(0,0,0,0.08) 1px, transparent 1px);
-background-size: 6px 6px;
+html{
+scroll-behavior:smooth;
 }
+
+body{
+
+font-family:'Inter',sans-serif;
+background:#050505;
+color:white;
+overflow-x:hidden;
+
+background:
+radial-gradient(circle at top left, rgba(60,255,115,0.08), transparent 25%),
+radial-gradient(circle at bottom right, rgba(0,180,255,0.08), transparent 25%),
+#050505;
+
+min-height:100vh;
+}
+
+/* MATRIX */
+
+#matrix{
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+z-index:0;
+
+opacity:0.12;
+
+pointer-events:none;
+}
+
+/* GRID */
+
+.grid-bg{
+
+position:fixed;
+inset:0;
+
+background-image:
+linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+
+background-size:40px 40px;
+
+mask-image:
+radial-gradient(circle at center, black 35%, transparent 90%);
+
+pointer-events:none;
+
+z-index:0;
+}
+
+/* GLOW */
+
+.glow{
+
+position:fixed;
+
+width:400px;
+height:400px;
+
+background:#3cff73;
+
+filter:blur(140px);
+
+opacity:0.08;
+
+top:-100px;
+right:-100px;
+
+pointer-events:none;
+
+z-index:0;
+}
+
+.glow2{
+
+position:fixed;
+
+width:350px;
+height:350px;
+
+background:#00bfff;
+
+filter:blur(140px);
+
+opacity:0.06;
+
+bottom:-120px;
+left:-100px;
+
+pointer-events:none;
+
+z-index:0;
+}
+
+/* CONTAINER */
+
+.container{
+
+position:relative;
+z-index:2;
+
+width:100%;
+max-width:520px;
+
+margin:auto;
+
+padding:20px;
+}
+
+/* NAV */
+
+.nav{
+
+display:flex;
+justify-content:flex-start;
+align-items:center;
+
+padding:20px 0 40px;
+}
+
+/* LOGO */
+
+.logo-text{
+line-height:1;
+}
+
+.rubber-title{
+
+display:flex;
+gap:2px;
+
+font-size:2rem;
+font-weight:900;
+
+letter-spacing:-2px;
+}
+
+.rubber-title span{
+
+display:inline-block;
+
+animation:
+rubberDance 2.5s infinite ease-in-out;
+
+transform-origin:bottom center;
+
+text-shadow:
+0 0 12px rgba(60,255,115,0.18),
+0 0 24px rgba(60,255,115,0.08);
+}
+
+/* RETRASOS */
+
+.rubber-title span:nth-child(1){animation-delay:0s;}
+.rubber-title span:nth-child(2){animation-delay:0.1s;}
+.rubber-title span:nth-child(3){animation-delay:0.2s;}
+.rubber-title span:nth-child(4){animation-delay:0.3s;}
+.rubber-title span:nth-child(5){animation-delay:0.4s;}
+
+.rubber-sub{
+
+display:inline-block;
+
+color:#3cff73;
+
+font-weight:900;
+
+letter-spacing:2px;
+
+font-size:1rem;
+
+margin-top:6px;
+
+animation:
+subBounce 3s infinite ease-in-out;
+}
+
+/* HERO */
 
 .hero{
-min-height:100vh;
-padding:40px 20px;
+
 display:flex;
 flex-direction:column;
-align-items:center;
-justify-content:center;
-position:relative;
+
+gap:25px;
 }
 
-.paper{
-max-width:1200px;
-width:100%;
-background:#f7e7c4;
-border:8px solid #111;
-border-radius:30px;
-padding:40px;
-box-shadow:12px 12px 0px #111;
-position:relative;
-overflow:hidden;
+/* TITULO */
+
+.hero-text h2{
+
+font-size:3.3rem;
+
+line-height:0.92;
+
+font-weight:900;
+
+letter-spacing:-3px;
+
+margin-bottom:22px;
+
+animation:
+heroFloat 5s ease-in-out infinite;
+
+text-shadow:
+0 0 25px rgba(60,255,115,0.12);
 }
 
-.title{
-font-family:'Bangers',cursive;
-font-size:clamp(3rem,8vw,7rem);
-text-align:center;
-letter-spacing:5px;
-margin-bottom:10px;
-color:#111;
-text-shadow:4px 4px #c44f36;
-animation:bounce 2s infinite;
+.hero-text .green{
+color:#3cff73;
 }
 
-.subtitle{
-text-align:center;
-font-size:1.2rem;
-margin-bottom:40px;
-font-weight:600;
+.hero-text p{
+
+font-size:1rem;
+
+line-height:1.7;
+
+color:#b8b8b8;
+
+max-width:95%;
 }
 
-.content{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:40px;
-align-items:center;
-}
+/* OWL */
 
-.avatar-area{
+.owl-area{
+
 display:flex;
 justify-content:center;
 align-items:center;
-position:relative;
+
+margin-top:5px;
 }
 
-.avatar{
+.owl-area img{
+
 width:100%;
-max-width:420px;
-filter:drop-shadow(8px 8px 0px #111);
-animation:float 4s ease-in-out infinite;
+max-width:330px;
+
+filter:
+drop-shadow(0px 0px 25px rgba(60,255,115,0.22));
+
+animation:
+float 4s ease-in-out infinite;
 }
 
-.links-grid{
+/* CARDS */
+
+.cards{
+
+margin-top:40px;
+
 display:grid;
+
 grid-template-columns:1fr;
+
 gap:18px;
 }
 
-.link-card{
-background:#fff4da;
-border:5px solid #111;
-border-radius:20px;
-padding:18px;
-text-decoration:none;
-color:#111;
-transition:0.25s ease;
+.card{
+
 position:relative;
+
+background:
+linear-gradient(
+145deg,
+rgba(18,18,18,0.95),
+rgba(6,6,6,0.95)
+);
+
+border:1px solid rgba(255,255,255,0.06);
+
+backdrop-filter:blur(12px);
+
+border-radius:30px;
+
+padding:24px;
+
 overflow:hidden;
+
+text-decoration:none;
+color:white;
+
+box-shadow:
+0 10px 30px rgba(0,0,0,0.45),
+inset 0 1px 1px rgba(255,255,255,0.04);
+
+transition:
+transform .35s cubic-bezier(.175,.885,.32,1.275),
+box-shadow .35s ease,
+border .35s ease;
 }
 
-.link-card:hover{
-transform:translateY(-8px) rotate(-1deg) scale(1.02);
-background:#ffd36b;
+.card:hover{
+
+transform:
+translateY(-8px)
+scale(1.02);
+
+border:1px solid rgba(60,255,115,0.28);
+
+box-shadow:
+0 20px 50px rgba(0,0,0,0.6),
+0 0 30px rgba(60,255,115,0.12);
 }
 
-.link-card h2{
-font-family:'Bangers',cursive;
-font-size:2rem;
-letter-spacing:2px;
-margin-bottom:8px;
-}
+/* SHINE */
 
-.link-card p{
-font-size:0.95rem;
-font-weight:600;
-line-height:1.5;
-}
+.card::before{
 
-.badge{
+content:'';
+
 position:absolute;
-top:12px;
-right:12px;
-background:#111;
-color:#fff;
-padding:6px 12px;
-border-radius:999px;
-font-size:0.8rem;
-font-weight:700;
+
+top:0;
+left:-120%;
+
+width:80%;
+height:100%;
+
+background:
+linear-gradient(
+90deg,
+transparent,
+rgba(255,255,255,0.06),
+transparent
+);
+
+transform:skewX(-20deg);
+
+transition:0.9s;
 }
 
-.footer-message{
-margin-top:40px;
+.card:hover::before{
+left:140%;
+}
+
+/* ICON */
+
+.icon{
+
+width:60px;
+height:60px;
+
+border-radius:18px;
+
+background:rgba(60,255,115,0.08);
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+font-size:1.6rem;
+
+margin-bottom:18px;
+
+box-shadow:
+inset 0 0 15px rgba(60,255,115,0.08);
+}
+
+/* TITLES */
+
+.card h3{
+
+font-size:1.4rem;
+font-weight:800;
+
+margin-bottom:12px;
+
+letter-spacing:-1px;
+}
+
+.card h3 span{
+color:#3cff73;
+}
+
+/* TEXT */
+
+.card p{
+
+font-size:0.96rem;
+
+line-height:1.65;
+
+color:#b7b7b7;
+}
+
+/* ARROW */
+
+.arrow{
+
+position:absolute;
+
+right:24px;
+bottom:24px;
+
+font-size:1.4rem;
+
+color:#3cff73;
+
+transition:0.3s ease;
+}
+
+.card:hover .arrow{
+transform:translateX(5px);
+}
+
+/* QUOTE */
+
+.quote{
+
+margin-top:30px;
+
+padding:24px;
+
+border-radius:26px;
+
+background:
+linear-gradient(
+180deg,
+#111,
+#080808
+);
+
+border:1px solid rgba(255,255,255,0.05);
+
 text-align:center;
-font-size:1.2rem;
-font-weight:700;
+
+font-size:1.1rem;
+
+line-height:1.6;
+
+color:#d6d6d6;
+
+box-shadow:
+0 10px 30px rgba(0,0,0,0.35);
 }
 
-.cloud{
-position:absolute;
-background:white;
-border:4px solid #111;
-border-radius:999px;
-opacity:0.7;
+.quote strong{
+color:#3cff73;
 }
 
-.cloud1{
-width:180px;
-height:70px;
-top:40px;
-left:-50px;
-animation:moveCloud 12s linear infinite;
+/* FEATURES */
+
+.footer-grid{
+
+margin-top:25px;
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+gap:14px;
 }
 
-.cloud2{
-width:130px;
-height:50px;
-bottom:80px;
-right:-30px;
-animation:moveCloud 15s linear infinite;
+.footer-card{
+
+background:
+linear-gradient(
+180deg,
+rgba(14,14,14,0.95),
+rgba(8,8,8,0.95)
+);
+
+padding:20px;
+
+border-radius:24px;
+
+border:1px solid rgba(255,255,255,0.05);
 }
 
-@keyframes bounce{
-0%,100%{transform:translateY(0)}
-50%{transform:translateY(-10px)}
+.footer-card h4{
+
+font-size:0.95rem;
+
+margin-bottom:10px;
+
+color:#3cff73;
+
+letter-spacing:1px;
+}
+
+.footer-card p{
+
+font-size:0.88rem;
+
+line-height:1.6;
+
+color:#a5a5a5;
+}
+
+/* FOOTER */
+
+.footer{
+
+padding:35px 0 60px;
+
+text-align:center;
+
+font-size:0.85rem;
+
+color:#7a7a7a;
+}
+
+/* ANIMACIONES */
+
+@keyframes rubberDance{
+
+0%,100%{
+transform:
+translateY(0px)
+rotate(0deg)
+scale(1,1);
+}
+
+10%{
+transform:
+translateY(-8px)
+rotate(-2deg)
+scale(1.08,.92);
+}
+
+20%{
+transform:
+translateY(-16px)
+rotate(2deg)
+scale(.92,1.12);
+}
+
+30%{
+transform:
+translateY(0px)
+rotate(-1deg)
+scale(1.04,.96);
+}
+
+40%{
+transform:
+translateY(-4px)
+rotate(1deg)
+scale(.98,1.02);
+}
+
+}
+
+@keyframes subBounce{
+
+0%,100%{
+transform:translateY(0px);
+}
+
+50%{
+transform:translateY(-5px);
+}
+
 }
 
 @keyframes float{
-0%,100%{transform:translateY(0px)}
-50%{transform:translateY(-15px)}
+
+0%,100%{
+transform:translateY(0px);
 }
 
-@keyframes moveCloud{
-0%{transform:translateX(0)}
-50%{transform:translateX(40px)}
-100%{transform:translateX(0)}
+50%{
+transform:translateY(-12px);
 }
 
-@media(max-width:900px){
-.content{
-grid-template-columns:1fr;
 }
 
-.paper{
-padding:24px;
+@keyframes heroFloat{
+
+0%,100%{
+transform:translateY(0px);
 }
 
-.link-card h2{
-font-size:1.5rem;
+50%{
+transform:translateY(-6px);
 }
+
 }
+
+/* MOBILE */
+
+@media(max-width:480px){
+
+.hero-text h2{
+font-size:2.7rem;
+}
+
+.card{
+padding:22px;
+}
+
+}
+
 </style>
+
 </head>
+
 <body>
+
+<!-- MATRIX -->
+
+<canvas id="matrix"></canvas>
+
+<!-- FX -->
+
+<div class="grid-bg"></div>
+
+<div class="glow"></div>
+<div class="glow2"></div>
+
+<!-- CONTAINER -->
+
+<div class="container">
+
+<!-- NAV -->
+
+<nav class="nav">
+
+<div class="logo-text">
+
+<h1 class="rubber-title">
+
+<span>A</span>
+<span>L</span>
+<span>P</span>
+<span>H</span>
+<span>A</span>
+
+</h1>
+
+<span class="rubber-sub">
+ANALYST
+</span>
+
+</div>
+
+</nav>
+
+<!-- HERO -->
 
 <section class="hero">
 
-<div class="cloud cloud1"></div>
-<div class="cloud cloud2"></div>
+<div class="hero-text">
 
-<div class="paper">
+<h2>
 
-<h1 class="title">ALPHA ANALYST</h1>
-<p class="subtitle">Inteligencia • Sistemas • Finanzas • Automatización</p>
+INTELIGENCIA <br>
 
-<div class="content">
+<span class="green">
+QUE GENERA RESULTADOS
+</span>
 
-<div class="avatar-area">
-<img src="hero-owl.png" alt="Alpha Analyst Avatar" class="avatar">
-</div>
+</h2>
 
-<div class="links-grid">
-
-<a class="link-card" href="https://payhip.com/AlphaAnalyst" target="_blank">
-<span class="badge">STORE</span>
-<h2>Tienda Alpha Analyst</h2>
-<p>Accede a herramientas, recursos y productos digitales para potenciar tu análisis financiero y estratégico.</p>
-</a>
-
-<a class="link-card" href="https://messias3693.github.io/Alpha-Analyst-sistemas/" target="_blank">
-<span class="badge">SYSTEMS</span>
-<h2>Sistemas</h2>
-<p>Explora automatizaciones, dashboards y sistemas inteligentes desarrollados por Alpha Analyst.</p>
-</a>
-
-<a class="link-card" href="https://messias3693.github.io/portfolio-intelligence/" target="_blank">
-<span class="badge">PORTFOLIO</span>
-<h2>Portfolio Intelligence</h2>
-<p>Descubre proyectos tecnológicos, financieros y soluciones digitales orientadas a resultados.</p>
-</a>
-
-<a class="link-card" href="https://messias3693.github.io/Test-de-salud-financiera/" target="_blank">
-<span class="badge">TEST</span>
-<h2>Salud Financiera</h2>
-<p>Evalúa tu situación financiera con herramientas visuales e interactivas.</p>
-</a>
-
-<a class="link-card" href="https://messias3693.github.io/Calculadora-de-arquetipos/" target="_blank">
-<span class="badge">AI</span>
-<h2>Calculadora de Arquetipos</h2>
-<p>Analiza patrones psicológicos y estratégicos para entender mejor tu perfil.</p>
-</a>
-
-<a class="link-card" href="https://www.tiktok.com/@alphaanalyst3?_r=1&_t=ZS-96FnJNET42k" target="_blank">
-<span class="badge">SOCIAL</span>
-<h2>TikTok Alpha Analyst</h2>
-<p>Contenido de estrategia, IA, negocios, automatización y pensamiento analítico.</p>
-</a>
+<p>
+Herramientas, automatización y análisis financiero para tomar decisiones más inteligentes.
+</p>
 
 </div>
+
+<div class="owl-area">
+
+<img src="hero-owl.png" alt="Alpha Analyst">
+
 </div>
 
-<div class="footer-message">
-"Analiza hoy. Construye tu ventaja mañana."
-</div>
-
-</div>
 </section>
+
+<!-- CARDS -->
+
+<section class="cards">
+
+<a class="card" href="https://payhip.com/AlphaAnalyst" target="_blank">
+
+<div class="icon">🛒</div>
+
+<h3>
+TIENDA <span>ALPHA ANALYST</span>
+</h3>
+
+<p>
+Accede a herramientas y productos digitales premium.
+</p>
+
+<div class="arrow">→</div>
+
+</a>
+
+<a class="card" href="https://messias3693.github.io/Alpha-Analyst-sistemas/" target="_blank">
+
+<div class="icon">⚙️</div>
+
+<h3>SISTEMAS</h3>
+
+<p>
+Automatizaciones, dashboards y soluciones inteligentes.
+</p>
+
+<div class="arrow">→</div>
+
+</a>
+
+<a class="card" href="https://messias3693.github.io/portfolio-intelligence/" target="_blank">
+
+<div class="icon">📈</div>
+
+<h3>
+PORTFOLIO <span>INTELLIGENCE</span>
+</h3>
+
+<p>
+Proyectos tecnológicos y financieros orientados a resultados.
+</p>
+
+<div class="arrow">→</div>
+
+</a>
+
+<a class="card" href="https://messias3693.github.io/Test-de-salud-financiera/" target="_blank">
+
+<div class="icon">💚</div>
+
+<h3>
+SALUD <span>FINANCIERA</span>
+</h3>
+
+<p>
+Evalúa visualmente tu situación financiera actual.
+</p>
+
+<div class="arrow">→</div>
+
+</a>
+
+<a class="card" href="https://messias3693.github.io/Calculadora-de-arquetipos/" target="_blank">
+
+<div class="icon">🧠</div>
+
+<h3>
+CALCULADORA <span>DE ARQUETIPOS</span>
+</h3>
+
+<p>
+Analiza patrones psicológicos y estratégicos.
+</p>
+
+<div class="arrow">→</div>
+
+</a>
+
+<a class="card" href="https://www.tiktok.com/@alphaanalyst3?_r=1&_t=ZS-96FnJNET42k" target="_blank">
+
+<div class="icon">🎵</div>
+
+<h3>
+TIKTOK <span>ALPHA ANALYST</span>
+</h3>
+
+<p>
+Contenido sobre IA, trading, automatización y negocios.
+</p>
+
+<div class="arrow">→</div>
+
+</a>
+
+</section>
+
+<!-- QUOTE -->
+
+<div class="quote">
+
+“Analiza hoy. Construye tu <strong>ventaja mañana.</strong>”
+
+</div>
+
+<!-- FEATURES -->
+
+<section class="footer-grid">
+
+<div class="footer-card">
+
+<h4>CONFIABLE</h4>
+
+<p>
+Información clara y orientada a resultados reales.
+</p>
+
+</div>
+
+<div class="footer-card">
+
+<h4>TECNOLOGÍA</h4>
+
+<p>
+Automatización y sistemas inteligentes modernos.
+</p>
+
+</div>
+
+<div class="footer-card">
+
+<h4>ESTRATEGIA</h4>
+
+<p>
+Análisis profundo para decisiones más acertadas.
+</p>
+
+</div>
+
+<div class="footer-card">
+
+<h4>INNOVACIÓN</h4>
+
+<p>
+Soluciones digitales enfocadas en eficiencia.
+</p>
+
+</div>
+
+</section>
+
+<footer class="footer">
+
+© 2026 ALPHA ANALYST
+
+</footer>
+
+</div>
+
+<!-- MATRIX SCRIPT -->
+
+<script>
+
+const canvas = document.getElementById("matrix");
+
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const letters =
+"アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+const fontSize = 16;
+
+const columns = canvas.width / fontSize;
+
+const drops = [];
+
+for(let x = 0; x < columns; x++){
+
+drops[x] =
+Math.random() * canvas.height;
+
+}
+
+function draw(){
+
+ctx.fillStyle =
+"rgba(5,5,5,0.06)";
+
+ctx.fillRect(
+0,
+0,
+canvas.width,
+canvas.height
+);
+
+ctx.fillStyle =
+"#3cff73";
+
+ctx.font =
+fontSize + "px monospace";
+
+for(let i = 0; i < drops.length; i++){
+
+const text =
+letters.charAt(
+Math.floor(
+Math.random() * letters.length
+)
+);
+
+ctx.fillText(
+text,
+i * fontSize,
+drops[i] * fontSize
+);
+
+if(
+drops[i] * fontSize > canvas.height
+&& Math.random() > 0.985
+){
+drops[i] = 0;
+}
+
+drops[i] += 0.35;
+
+}
+
+}
+
+setInterval(draw,45);
+
+window.addEventListener("resize",()=>{
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+});
+
+</script>
 
 </body>
 </html>
