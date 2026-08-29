@@ -8,7 +8,12 @@
 
 <title>ALPHA ANALYST</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-300-normal.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-400-normal.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-500-normal.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-700-normal.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-800-normal.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-900-normal.css" rel="stylesheet">
 
 <style>
 
@@ -304,6 +309,7 @@ backdrop-filter:blur(12px);
 border-radius:30px;
 
 padding:24px;
+padding-bottom:28px;
 
 overflow:hidden;
 
@@ -364,6 +370,39 @@ transition:0.9s;
 left:140%;
 }
 
+/* CARD NAHUAL · DETALLE SUTIL */
+
+.card-game{
+
+border:1px solid rgba(60,255,115,0.22);
+}
+
+.card-flag{
+
+position:absolute;
+
+top:20px;
+right:20px;
+
+background:rgba(60,255,115,0.1);
+
+border:1px solid rgba(60,255,115,0.35);
+
+color:#3cff73;
+
+font-size:0.62rem;
+
+font-weight:800;
+
+letter-spacing:1.5px;
+
+padding:5px 11px;
+
+border-radius:999px;
+
+backdrop-filter:blur(6px);
+}
+
 /* ICON */
 
 .icon{
@@ -385,6 +424,17 @@ margin-bottom:18px;
 
 box-shadow:
 inset 0 0 15px rgba(60,255,115,0.08);
+
+transition:0.3s ease;
+}
+
+.card:hover .icon{
+
+background:rgba(60,255,115,0.14);
+
+box-shadow:
+inset 0 0 15px rgba(60,255,115,0.15),
+0 0 20px rgba(60,255,115,0.1);
 }
 
 /* TITLES */
@@ -412,26 +462,53 @@ font-size:0.96rem;
 line-height:1.65;
 
 color:#b7b7b7;
+
+padding-right:64px;
 }
 
-/* ARROW */
+/* BOTÓN FLECHA MEJORADO */
 
 .arrow{
 
 position:absolute;
 
-right:24px;
-bottom:24px;
+right:22px;
+bottom:22px;
 
-font-size:1.4rem;
+width:44px;
+height:44px;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+border-radius:999px;
+
+border:1px solid rgba(60,255,115,0.25);
+
+background:rgba(60,255,115,0.06);
 
 color:#3cff73;
 
-transition:0.3s ease;
+font-size:1.2rem;
+
+transition:
+transform .3s ease,
+background .3s ease,
+border .3s ease,
+box-shadow .3s ease;
 }
 
 .card:hover .arrow{
-transform:translateX(5px);
+
+transform:translateX(6px);
+
+background:rgba(60,255,115,0.16);
+
+border:1px solid rgba(60,255,115,0.55);
+
+box-shadow:
+0 0 18px rgba(60,255,115,0.25);
 }
 
 /* QUOTE */
@@ -618,6 +695,11 @@ font-size:2.7rem;
 
 .card{
 padding:22px;
+padding-bottom:26px;
+}
+
+.card p{
+padding-right:58px;
 }
 
 }
@@ -701,6 +783,25 @@ Herramientas, automatización y análisis financiero para tomar decisiones más 
 
 <section class="cards">
 
+<!-- ✨ VIDEOJUEGO NAHUAL · PRIMERA CARD ✨ -->
+<a class="card card-game" href="https://nahual-guardians-beta.pages.dev/app/" target="_blank">
+
+<span class="card-flag">🎮 BETA GRATIS</span>
+
+<div class="icon">🐆</div>
+
+<h3>
+NAHUAL <span>GUARDIANS</span>
+</h3>
+
+<p>
+Mi videojuego de combate azteca: historia, supervivencia, online y batallas locales en PC y móvil.
+</p>
+
+<div class="arrow">→</div>
+
+</a>
+
 <a class="card" href="https://payhip.com/AlphaAnalyst" target="_blank">
 
 <div class="icon">🛒</div>
@@ -779,7 +880,6 @@ Analiza patrones psicológicos y estratégicos.
 
 </a>
 
-<!-- ✨ NUEVA CARD AGREGADA ✨ -->
 <a class="card" href="https://messias3693.github.io/prima-asistente/" target="_blank">
 
 <div class="icon">🤖</div>
@@ -861,7 +961,7 @@ Análisis profundo para decisiones más acertadas.
 <h4>INNOVACIÓN</h4>
 
 <p>
-Soluciones digitales enfocadas en eficiencia.
+Soluciones digitales enfocadas a eficiencia.
 </p>
 
 </div>
@@ -961,4 +1061,6 @@ canvas.height = window.innerHeight;
 </script>
 
 </body>
+
 </html>
+
